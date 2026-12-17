@@ -1,8 +1,8 @@
 const config = require('./config');
 const { createApp } = require('./app');
 
-if (config.isProd && (!config.stripeSecretKey || !config.stripeWebhookSecret || !config.adminToken)) {
-  console.error('Faltan STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET o ADMIN_TOKEN.');
+if (config.isProd && (!config.adminToken || (config.stripeSecretKey && !config.stripeWebhookSecret))) {
+  console.error('Faltan ADMIN_TOKEN o STRIPE_WEBHOOK_SECRET.');
   process.exit(1);
 }
 
