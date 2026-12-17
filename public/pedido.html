@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedido · KORE</title>
+<meta name="description" content="Confirmación de tu pedido KORE.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+<script type="module" src="/js/layout.js"></script>
+<script type="module" src="/js/order.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="page">
+<div class="wrap">
+
+<div style="max-width:720px" data-order>
+<span class="eyebrow accent">Pedido</span>
+<h1 class="h-l" style="margin:12px 0 18px" data-order-title>Comprobando el pago…</h1>
+<p class="muted" data-order-text>Estamos esperando la confirmación de Stripe. No cierres esta página.</p>
+<div data-order-body></div>
+</div>
+</div>
+</main>
+<div data-footer></div>
+</body>
+</html>

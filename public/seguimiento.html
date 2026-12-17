@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seguimiento de pedido · KORE</title>
+<meta name="description" content="Consulta el estado de tu pedido KORE con tu número de pedido y tu email.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+<script type="module" src="/js/layout.js"></script>
+<script type="module" src="/js/track.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="page">
+<div class="wrap">
+
+<div style="max-width:640px">
+<span class="eyebrow accent">Seguimiento</span>
+<h1 class="h-l" style="margin:12px 0 28px">¿Dónde está<br><span class="accent-text">mi pedido?</span></h1>
+<form class="card form-grid" data-track novalidate>
+  <label for="t-number" class="eyebrow">Número de pedido</label>
+  <input class="input" id="t-number" name="number" required placeholder="K261217-ABC123" autocomplete="off" maxlength="40">
+  <label for="t-email" class="eyebrow">Email de la compra</label>
+  <input class="input" id="t-email" name="email" type="email" required placeholder="tu@email.com" autocomplete="email">
+  <button class="btn btn-primary" type="submit">Consultar</button>
+  <div class="form-msg" role="status" aria-live="polite"></div>
+</form>
+<div data-track-result></div>
+</div>
+</div>
+</main>
+<div data-footer></div>
+</body>
+</html>

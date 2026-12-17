@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contacto · KORE</title>
+<meta name="description" content="Escríbenos para dudas sobre KORE Mount, envíos, devoluciones o garantía.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
+<script type="module" src="/js/layout.js"></script>
+<script type="module" src="/js/contact.js"></script>
+</head>
+<body>
+<div data-header></div>
+<main class="page">
+<div class="wrap">
+
+<div style="max-width:640px">
+<span class="eyebrow accent">Contacto</span>
+<h1 class="h-l" style="margin:12px 0 12px">Hablemos.</h1>
+<p class="muted" style="margin-bottom:28px">Respondemos por email. Si es sobre un pedido, añade su número.</p>
+<form class="card form-grid" data-contact novalidate>
+  <label for="c-name" class="eyebrow">Nombre</label>
+  <input class="input" id="c-name" name="name" required autocomplete="name" maxlength="120">
+  <label for="c-email" class="eyebrow">Email</label>
+  <input class="input" id="c-email" name="email" type="email" required autocomplete="email">
+  <label for="c-order" class="eyebrow">Nº de pedido (opcional)</label>
+  <input class="input" id="c-order" name="order" maxlength="40" autocomplete="off">
+  <label for="c-msg" class="eyebrow">Mensaje</label>
+  <textarea class="input" id="c-msg" name="message" required minlength="5" maxlength="4000"></textarea>
+  <label class="check"><input type="checkbox" name="consent" required> He leído y acepto la <a href="/legal/privacidad">política de privacidad</a>.</label>
+  <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+  <div class="form-msg" role="status" aria-live="polite"></div>
+</form>
+</div>
+</div>
+</main>
+<div data-footer></div>
+</body>
+</html>
