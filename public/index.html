@@ -30,216 +30,23 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="preload" as="image" href="/img/render-hero-cut.webp">
 <script type="module" src="/js/layout.js"></script>
-<script type="module" src="/js/product.js"></script>
+<script type="module" src="/js/cover.js"></script>
 </head>
-<body>
+<body class="is-cover" data-buybar>
 <div data-header></div>
-
-<nav class="chapter-indicator at-hero" aria-label="Capítulos">
-  <span class="label" data-chapter-label>PREMIUM 01 / 06</span>
-  <div class="dots">
-    <a href="#c1" aria-label="Capítulo 1: presentación"></a><a href="#c2" aria-label="Capítulo 2: diseño"></a><a href="#c3" aria-label="Capítulo 3: contexto"></a><a href="#c4" aria-label="Capítulo 4: características"></a><a href="#c5" aria-label="Capítulo 5: confianza"></a><a href="#comprar" aria-label="Capítulo 6: comprar"></a>
-  </div>
-</nav>
-
-<main>
-  <section class="hero frame" id="c1" data-chapter="1" aria-labelledby="hero-title">
+<main class="cover">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-corners" aria-hidden="true">
-      <span class="tl">KORE</span><span class="tr">Soporte magnético</span><span class="bl">Coche · Escritorio</span><span class="br" data-from-price></span>
+      <span class="tl">KORE Mount</span><span class="tr">Soporte magnético</span><span class="bl">Coche · Escritorio</span><span class="br" data-from-price></span>
     </div>
-    <div>
-      <div class="hero-stage">
-        <span class="hero-word parallax" data-parallax="0.12" aria-hidden="true">KORE</span>
-        <img class="hero-product" src="/img/render-hero-cut.webp" alt="KORE Mount, soporte magnético para móvil (render provisional)" width="700" height="864" fetchpriority="high">
-      </div>
-      <h1 id="hero-title" class="sr-only">KORE Mount, soporte magnético para móvil</h1>
-      <p class="hero-sub reveal">KORE Mount · Soporte magnético para móvil</p>
-      <p class="reveal" style="max-width:440px;margin:14px auto 0;color:#bdbdbd">Acerca el móvil y queda fijo. Retíralo con una mano.</p>
-      <div class="hero-cta reveal">
-        <a class="btn btn-primary" href="#comprar">COMPRAR</a>
-        <a class="btn btn-ghost" href="#c2">DESCUBRIR</a>
-      </div>
-      <p style="margin-top:18px"><span class="provisional">Renders y datos provisionales</span></p>
+    <div class="hero-stage">
+      <span class="hero-word" aria-hidden="true">KORE</span>
+      <div class="hero-float"><img class="hero-product" src="/img/render-hero-cut.webp" alt="KORE Mount, soporte magnético para móvil (render provisional)" width="720" height="1034" fetchpriority="high"><span class="hero-shadow" aria-hidden="true"></span></div>
     </div>
-  </section>
-
-  <section class="section" id="c2" data-chapter="2" aria-labelledby="c2-title">
-    <div class="wrap">
-      <div class="chapter-title reveal">
-        <div class="chapter-label">· PREMIUM 02 / 06 ·</div>
-        <h2 class="h-l" id="c2-title"><span>Forma mínima.</span><span class="accent-text">Detalle real.</span></h2>
-      </div>
-      <div class="features-list">
-        <article class="feature-block reveal">
-          <div class="feature-media"><span class="provisional">Render provisional</span><img src="/img/render-cara.webp" alt="Cara magnética circular del soporte con anillo turquesa" loading="lazy" width="1400" height="1050"></div>
-          <div class="feature-text">
-            <span class="feature-num">01 — CARA MAGNÉTICA</span>
-            <h3 class="h-m" style="margin:14px 0">Un círculo. Nada más.</h3>
-            <p>La cara frontal es donde se apoya el móvil. Sin pinzas ni brazos que ajustar cada vez.</p>
-            <p class="muted" style="font-size:14px">Material y acabado: <span class="provisional">Pendiente de confirmar</span></p>
-          </div>
-        </article>
-        <article class="feature-block reveal">
-          <div class="feature-media"><span class="provisional">Render provisional</span><img src="/img/render-perfil.webp" alt="Perfil lateral del soporte con rótula y base" loading="lazy" width="1400" height="1050"></div>
-          <div class="feature-text">
-            <span class="feature-num">02 — PERFIL</span>
-            <h3 class="h-m" style="margin:14px 0">Rótula para orientar la pantalla.</h3>
-            <p>Gira el móvil hacia ti en vertical u horizontal.</p>
-            <p class="muted" style="font-size:14px">Dimensiones, peso y ángulo de giro: <span class="provisional">Pendiente de confirmar</span></p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="c3" data-chapter="3" aria-labelledby="c3-title">
-    <div class="wrap">
-      <div class="chapter-title reveal">
-        <div class="chapter-label">· PREMIUM 03 / 06 ·</div>
-        <h2 class="h-l" id="c3-title"><span>En el coche.</span><span class="accent-text">En la mesa.</span></h2>
-      </div>
-      <div class="context-grid">
-        <article class="context-card reveal">
-          <img src="/img/mount-coche.svg" alt="Móvil sujeto al soporte en la rejilla de ventilación de un coche (ilustración provisional)" loading="lazy" width="800" height="600">
-          <div><h3 class="h-m">Navegación a la vista</h3><p>Para quien usa el GPS del móvil al conducir y quiere tenerlo fijo y a la altura de la vista. Configura la ruta antes de arrancar.</p></div>
-        </article>
-        <article class="context-card reveal">
-          <img src="/img/render-movil.webp" alt="Móvil en horizontal sujeto al soporte sobre la mesa (render provisional)" loading="lazy" width="1400" height="1050">
-          <div><h3 class="h-m">Videollamadas, recetas, avisos</h3><p>En la mesa de trabajo o en la cocina, el móvil queda de pie y visible sin apoyarlo contra nada.</p></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="c4" data-chapter="4" aria-labelledby="c4-title">
-    <div class="wrap">
-      <div class="chapter-title reveal">
-        <div class="chapter-label">· PREMIUM 04 / 06 ·</div>
-        <h2 class="h-l" id="c4-title"><span>Datos claros.</span><span class="accent-text">Sin promesas.</span></h2>
-        <p class="muted" style="max-width:560px;margin:18px auto 0">Publicamos cada dato técnico cuando está confirmado por el fabricante.</p>
-      </div>
-      <div class="spec-grid reveal">
-        <div class="spec"><span class="eyebrow">Fuerza de sujeción</span><span class="spec-value pending">Pendiente de confirmar</span></div>
-        <div class="spec"><span class="eyebrow">Compatibilidad</span><span class="spec-value pending">Pendiente de confirmar</span></div>
-        <div class="spec"><span class="eyebrow">Dimensiones · Peso</span><span class="spec-value pending">Pendiente de confirmar</span></div>
-        <div class="spec"><span class="eyebrow">Contenido de la caja</span><span class="spec-value pending">Pendiente de confirmar</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="c5" data-chapter="5" aria-labelledby="c5-title">
-    <div class="wrap">
-      <div class="chapter-title reveal">
-        <div class="chapter-label">· PREMIUM 05 / 06 ·</div>
-        <h2 class="h-l" id="c5-title"><span>Compra tranquila.</span><span class="accent-text">Reglas claras.</span></h2>
-      </div>
-
-      <div class="trust-grid">
-        <div class="reveal"><span class="eyebrow accent">Envío</span><p><span data-ship-text></span> Envíos a España peninsular y Portugal. Plazo de entrega: <span class="provisional">Pendiente</span></p></div>
-        <div class="reveal"><span class="eyebrow accent">Devoluciones</span><p>14 días naturales desde la entrega para desistir de la compra, sin tener que dar explicaciones.</p></div>
-        <div class="reveal"><span class="eyebrow accent">Garantía</span><p>Garantía legal de 3 años para consumidores en España, según la normativa vigente.</p></div>
-      </div>
-
-      <h3 class="h-m reveal" style="margin-bottom:20px">Magnético frente a otros soportes</h3>
-      <div class="compare-wrap reveal">
-        <table class="compare">
-          <thead><tr><th scope="col">Tipo de soporte</th><th scope="col" class="us">Magnético</th><th scope="col">De pinza</th><th scope="col">De ventosa</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Colocar el móvil con una mano</th><td class="us yes">Sí</td><td class="mid">Según modelo</td><td class="mid">Según modelo</td></tr>
-            <tr><th scope="row">Cubre los botones laterales</th><td class="us yes">No</td><td class="mid">A veces</td><td class="mid">A veces</td></tr>
-            <tr><th scope="row">Necesita móvil o funda compatible, o una placa adhesiva</th><td class="us mid">Sí</td><td class="yes">No</td><td class="yes">No</td></tr>
-            <tr><th scope="row">Depende de una superficie lisa para fijarse</th><td class="us yes">No</td><td class="yes">No</td><td class="mid">Sí</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="section-head reveal" id="faq" style="margin-top:clamp(64px,9vw,120px)"><span class="eyebrow accent">Preguntas frecuentes</span><h3 class="h-l" style="font-size:clamp(30px,4vw,48px)">Lo que nos preguntan.</h3></div>
-      <div class="faq reveal">
-        <details><summary>¿Con qué móviles funciona?</summary><div class="answer"><div>Con móviles que tienen imán integrado o con cualquier móvil usando una funda magnética o una placa metálica adhesiva. La lista exacta de compatibilidad y si la placa va incluida está <span class="provisional">pendiente de confirmar</span>.</div></div></details>
-        <details><summary>¿De qué materiales está hecho?</summary><div class="answer"><div>Publicaremos los materiales en cuanto los confirme el fabricante. No damos datos que no podamos respaldar.</div></div></details>
-        <details><summary>¿Cómo se instala?</summary><div class="answer"><div>En el coche se sujeta a la rejilla de ventilación; en la mesa se apoya sobre su base. Las instrucciones detalladas vienen en la caja.</div></div></details>
-        <details><summary>¿Cuánto tarda el envío y cuánto cuesta?</summary><div class="answer"><div><span data-ship-text></span> El coste se muestra siempre en el carrito antes de pagar. Plazos de entrega: <span class="provisional">pendiente de confirmar</span>.</div></div></details>
-        <details><summary>¿Puedo devolverlo?</summary><div class="answer"><div>Sí. Tienes 14 días naturales desde la entrega para desistir. Escríbenos desde <a href="/contacto">contacto</a> con tu número de pedido. Más detalles en la <a href="/legal/devoluciones">política de devoluciones</a>.</div></div></details>
-        <details><summary>¿Qué garantía tiene?</summary><div class="answer"><div>La garantía legal de 3 años que establece la normativa española para consumidores. Si algo falla, contacta con nosotros y te indicamos los pasos.</div></div></details>
-        <details><summary>¿Cómo contacto con atención al cliente?</summary><div class="answer"><div>Desde el <a href="/contacto">formulario de contacto</a>. Con tu número de pedido y tu email también puedes ver el estado en <a href="/seguimiento">seguimiento</a>.</div></div></details>
-      </div>
-
-      <div class="section-head reveal" style="margin-top:clamp(64px,9vw,120px)"><span class="eyebrow accent">Opiniones</span><h3 class="h-l" style="font-size:clamp(30px,4vw,48px)">Opiniones verificadas.</h3></div>
-      <div class="reviews-empty reveal">
-        <div class="reviews-score" aria-hidden="true">—</div>
-        <div><p class="h-m" style="margin-bottom:6px">Todavía no hay opiniones.</p><p class="muted" style="margin:0">Solo publicamos opiniones de clientes con una compra verificada. Cuando lleguen, aparecerán aquí con su puntuación real.</p></div>
-        <a class="btn btn-ghost" href="#comprar">Ver el producto</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="comprar" data-chapter="6" aria-labelledby="buy-title">
-    <div class="wrap">
-      <div class="chapter-title reveal">
-        <div class="chapter-label">· PREMIUM 06 / 06 ·</div>
-        <h2 class="h-l"><span>Tuyo hoy.</span><span class="accent-text">Sin rodeos.</span></h2>
-      </div>
-      <div class="buy">
-        <div class="gallery" data-gallery>
-          <div class="gallery-main">
-            <span class="provisional">Render provisional</span>
-            <img class="active" src="/img/render-hero.webp" alt="KORE Mount de frente" width="1000" height="1250">
-            <img src="/img/render-cara.webp" alt="Cara magnética" loading="lazy" width="1400" height="1050">
-            <img src="/img/render-perfil.webp" alt="Perfil lateral" loading="lazy" width="1400" height="1050">
-            <img src="/img/render-movil.webp" alt="Con un móvil sobre la mesa" loading="lazy" width="1400" height="1050">
-            <div class="gallery-nav">
-              <button type="button" data-prev aria-label="Imagen anterior">‹</button>
-              <button type="button" data-next aria-label="Imagen siguiente">›</button>
-            </div>
-          </div>
-          <div class="thumbs" role="group" aria-label="Miniaturas"></div>
-        </div>
-
-        <form class="buy-info" data-buy novalidate>
-          <span class="eyebrow accent">Soporte magnético para móvil</span>
-          <h3 class="h-l" id="buy-title" style="font-size:clamp(36px,4.4vw,56px);margin-top:8px" data-product-name>KORE Mount</h3>
-          <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span><span>Aún sin opiniones verificadas</span></div>
-          <div class="price-row"><span class="price" data-price>—</span><span class="price-old" data-compare hidden></span><span class="muted" style="font-size:13px">IVA incluido</span><span class="provisional">Precio provisional</span></div>
-          <p class="lead">Acerca el móvil y queda fijo. Retíralo con una mano. Para el coche y para la mesa.</p>
-          <ul class="features">
-            <li>Sujeción magnética, sin pinzas.</li>
-            <li>Rótula para orientar el móvil en vertical u horizontal.</li>
-            <li>Uso en rejilla del coche o sobre la mesa.</li>
-          </ul>
-
-          <fieldset class="packs" data-packs><legend class="eyebrow">Elige tu pack <span class="provisional">Descuentos provisionales</span></legend></fieldset>
-
-          <div class="buy-row">
-            <div class="qty" role="group" aria-label="Cantidad de packs">
-              <button type="button" data-qty="-1" aria-label="Quitar uno">−</button>
-              <output data-qty-out aria-live="polite">1</output>
-              <button type="button" data-qty="1" aria-label="Añadir uno">+</button>
-            </div>
-            <button class="btn btn-ghost" type="submit" data-add>AÑADIR AL CARRITO</button>
-          </div>
-          <button class="btn btn-primary btn-block" type="button" data-buy-now style="margin-top:10px">COMPRAR AHORA</button>
-          <div class="form-msg err" data-buy-error role="alert"></div>
-
-          <div class="card" style="padding:18px 20px;margin-top:8px" aria-live="polite">
-            <div class="totals">
-              <div><span class="muted">Selección</span><span data-sum-line></span></div>
-              <div><span class="muted">Ahorro</span><span data-sum-save></span></div>
-              <div><span class="muted">Envío</span><span data-sum-ship></span></div>
-              <div class="grand"><span>Total</span><span data-sum-total></span></div>
-            </div>
-          </div>
-          <p class="ship-note"><span data-ship-text></span> Pago con Stripe: no guardamos datos de tarjeta.</p>
-        </form>
-      </div>
-    </div>
+    <h1 id="hero-title" class="sr-only">KORE Mount, soporte magnético para móvil</h1>
+    <p class="hero-sub">Acerca el móvil y queda fijo · <a href="/inicio">Descubrir</a></p>
   </section>
 </main>
-
-<div class="sticky-buy" data-sticky-buy aria-hidden="true">
-  <div><div style="font-weight:800;font-size:14px">KORE Mount</div><div class="muted" style="font-size:13px" data-sticky-price></div></div>
-  <a class="btn btn-primary" href="#comprar" tabindex="-1">COMPRAR</a>
-</div>
-
 <div data-footer></div>
 </body>
 </html>

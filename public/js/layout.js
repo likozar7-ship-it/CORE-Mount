@@ -8,8 +8,10 @@ const icon = {
 };
 
 const links = [
-  ['/', 'Inicio'],
-  ['/#comprar', 'Producto'],
+  ['/inicio', 'Inicio'],
+  ['/producto', 'Producto'],
+  ['/preguntas', 'Preguntas'],
+  ['/envios', 'Envíos'],
   ['/contacto', 'Contacto'],
   ['/seguimiento', 'Seguimiento']
 ];
@@ -21,7 +23,7 @@ function header() {
   <div class="promo" aria-label="Información comercial"><div class="promo-track" data-promo></div></div>
   <header class="header" id="top">
     <div class="wrap header-inner">
-      <a class="logo" href="/" aria-label="KORE, inicio"><span class="logo-mark"></span>KORE</a>
+      <a class="logo" href="/" aria-label="KORE, portada"><span class="logo-mark"></span>KORE</a>
       <nav class="nav" aria-label="Principal">${nav}</nav>
       <div class="header-actions">
         <button class="icon-btn" type="button" data-open-cart aria-label="Abrir carrito">${icon.cart}<span class="cart-count" data-cart-count>0</span></button>
@@ -51,7 +53,7 @@ function drawer() {
       </div>
       <button class="btn btn-primary btn-block" type="button" data-checkout>Finalizar compra</button>
       <div class="form-msg err" data-checkout-error role="alert"></div>
-      <div class="muted" style="font-size:12px;text-align:center">Pago cifrado. No guardamos datos de tarjeta.</div>
+      <a class="muted" style="font-size:13px;text-align:center" href="/carrito">Ver carrito completo</a>
     </div>
   </aside>
   <div class="toast" role="status" aria-live="polite"></div>`;
@@ -69,7 +71,7 @@ function footer() {
         </div>
         <div>
           <h4>Tienda</h4>
-          <ul><li><a href="/#comprar">Producto</a></li><li><a href="/seguimiento">Seguimiento</a></li><li><a href="/contacto">Contacto</a></li><li><a href="/#faq">Preguntas</a></li></ul>
+          <ul><li><a href="/inicio">Inicio</a></li><li><a href="/producto">Producto</a></li><li><a href="/preguntas">Preguntas</a></li><li><a href="/envios">Envíos</a></li><li><a href="/seguimiento">Seguimiento</a></li><li><a href="/contacto">Contacto</a></li></ul>
         </div>
         <div>
           <h4>Legal</h4>
@@ -88,6 +90,46 @@ function footer() {
       <div class="footer-bottom"><span>© ${new Date().getFullYear()} KORE</span><span>hola@example.com <span class="provisional">Provisional</span></span></div>
     </div>
   </footer>`;
+}
+
+function buybar() {
+  return `
+  <div class="buybar" role="region" aria-label="Compra rápida">
+    <div class="buybar-info"><span class="buybar-name">KORE Mount</span><span class="buybar-price" data-bar-price aria-live="polite">—</span></div>
+    <div class="qty" role="group" aria-label="Unidades">
+      <button type="button" data-bar-qty="-1" aria-label="Una unidad menos">−</button>
+      <output data-bar-out>1</output>
+      <button type="button" data-bar-qty="1" aria-label="Una unidad más">+</button>
+    </div>
+    <button class="btn btn-primary" type="button" data-bar-buy>COMPRAR</button>
+  </div>`;
+}
+
+async function initBuybar() {
+  document.body.insertAdjacentHTML('beforeend', buybar());
+  const bar = document.querySelector('.buybar');
+  const price = bar.querySelector('[data-bar-price]');
+  const out = bar.querySelector('[data-bar-out]');
+  const btn = bar.querySelector('[data-bar-buy]');
+  let cat;
+  try { cat = await catalog(); } catch { price.textContent = 'Precio no disponible'; btn.disabled = true; return; }
+  const packs = [...cat.packs].sort((a, b) => a.units - b.units);
+  let i = 0;
+  const update = () => {
+    const p = packs[i];
+    out.textContent = p.units;
+    price.innerHTML = `${money(p.price)}${p.discountPct ? ` <s>${money(p.regular)}</s>` : ''}`;
+  };
+  bar.querySelectorAll('[data-bar-qty]').forEach(b => b.addEventListener('click', () => {
+    i = Math.max(0, Math.min(packs.length - 1, i + Number(b.dataset.barQty)));
+    update();
+  }));
+  btn.addEventListener('click', () => {
+    cart.add(packs[i].id, 1);
+    toast(`${packs[i].label} añadido al carrito`);
+    openDrawer();
+  });
+  update();
 }
 
 let toastTimer;
@@ -122,15 +164,6 @@ function setMenu(open) {
   document.body.style.overflow = open ? 'hidden' : '';
 }
 
-export function initReveal() {
-  const els = document.querySelectorAll('.reveal:not(.in)');
-  if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('in')); return; }
-  const io = new IntersectionObserver(entries => entries.forEach(en => {
-    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-  }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-  els.forEach(e => io.observe(e));
-}
-
 function init() {
   document.querySelector('[data-header]')?.insertAdjacentHTML('afterbegin', header());
   document.querySelector('[data-footer]')?.insertAdjacentHTML('afterbegin', footer());
@@ -139,7 +172,7 @@ function init() {
   renderDrawer(document.querySelector('.drawer'));
   catalog().then(c => {
     const items = [`Envío gratis desde ${money(c.shipping.freeFrom)}`, ...c.packs.filter(p => p.discountPct).map(p => `${p.label}: −${p.discountPct} %`), 'Pago seguro con Stripe', 'Devolución en 14 días'];
-    document.querySelector('[data-promo]').innerHTML = Array(2).fill(items.map(t => `<span>${t}</span>`).join('')).join('');
+    document.querySelector('[data-promo]').innerHTML = items.slice(0, 3).map(t => `<span>${t}</span>`).join('');
   }).catch(() => {});
   const count = document.querySelector('[data-cart-count]');
   let prev = cart.count();
@@ -179,7 +212,7 @@ function init() {
     }
   }));
 
-  initReveal();
+  if (document.body.hasAttribute('data-buybar')) initBuybar();
 }
 
 init();

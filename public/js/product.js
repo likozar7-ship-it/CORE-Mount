@@ -2,8 +2,6 @@ import { catalog, money, esc } from './api.js';
 import { cart } from './cart.js';
 import { toast, openDrawer } from './layout.js';
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function gallery() {
   const root = document.querySelector('[data-gallery]');
   const imgs = [...root.querySelectorAll('.gallery-main img')];
@@ -61,7 +59,6 @@ async function buyBox() {
     form.querySelector('[data-sum-ship]').textContent = ship ? money(ship) : 'Gratis';
     form.querySelector('[data-sum-total]').textContent = money(sub + ship);
     out.textContent = qty;
-    document.querySelector('[data-sticky-price]').textContent = money(p.price);
   };
 
   form.addEventListener('change', update);
@@ -103,68 +100,10 @@ async function buyBox() {
 
   const shipText = `Envío ${money(cat.shipping.flatRate)}, gratis desde ${money(cat.shipping.freeFrom)}.`;
   document.querySelectorAll('[data-ship-text]').forEach(el => { el.textContent = shipText; });
-  const from = Math.min(...cat.packs.map(p => Math.round(p.price / p.units)));
-  document.querySelector('[data-from-price]').textContent = `Desde ${money(from)} / ud.`;
   update();
 }
 
-function chapters() {
-  const sections = [...document.querySelectorAll('[data-chapter]')];
-  const label = document.querySelector('[data-chapter-label]');
-  const dots = [...document.querySelectorAll('.chapter-indicator a')];
-  const sticky = document.querySelector('[data-sticky-buy]');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      const n = Number(en.target.dataset.chapter);
-      label.textContent = `PREMIUM 0${n} / 06`;
-      label.parentElement.classList.toggle('at-hero', n === 1);
-      dots.forEach((d, i) => d.classList.toggle('on', i === n - 1));
-      const showSticky = n > 1 && n < 6;
-      sticky.classList.toggle('show', showSticky);
-      sticky.setAttribute('aria-hidden', String(!showSticky));
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(s => io.observe(s));
-}
-
-function faq() {
-  document.querySelectorAll('.faq details').forEach(d => {
-    const summary = d.querySelector('summary');
-    const panel = d.querySelector('.answer');
-    summary.addEventListener('click', e => {
-      if (reduced) return;
-      e.preventDefault();
-      if (d.open) {
-        const h = panel.scrollHeight;
-        panel.animate([{ height: `${h}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' }).onfinish = () => { d.open = false; };
-      } else {
-        d.open = true;
-        const h = panel.scrollHeight;
-        panel.animate([{ height: '0px', opacity: 0 }, { height: `${h}px`, opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
-      }
-    });
-  });
-}
-
-function parallax() {
-  if (reduced) return;
-  const els = [...document.querySelectorAll('[data-parallax]')];
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      els.forEach(el => { el.style.translate = `0 ${scrollY * Number(el.dataset.parallax)}px`; });
-      ticking = false;
-    });
-  }, { passive: true });
-}
-
 gallery();
-chapters();
-faq();
-parallax();
 buyBox().catch(() => {
   document.querySelector('[data-buy-error]').textContent = 'No se pudo cargar el precio. Recarga la página.';
 });

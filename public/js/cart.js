@@ -63,7 +63,7 @@ export function renderDrawer(root) {
   const draw = async () => {
     const t = await cart.totals();
     if (!t.lines.length) {
-      body.innerHTML = `<div class="cart-empty"><p class="h-m">Tu carrito está vacío.</p><p>Elige un pack para empezar.</p><a class="btn btn-ghost" href="/#comprar" data-close-drawer>Ver el producto</a></div>`;
+      body.innerHTML = `<div class="cart-empty"><p class="h-m">Tu carrito está vacío.</p><p>Elige un pack para empezar.</p><a class="btn btn-ghost" href="/producto" data-close-drawer>Ver el producto</a></div>`;
       foot.hidden = true;
       return;
     }
